@@ -115,3 +115,4 @@ This repository contains the complete, idempotent build configuration:
 - **[LineageOS](https://lineageos.org/)** — `lineage-23.2` base, December 2026 ASB patches, and `device/zuk/{z2_row,msm8996-common}` + `kernel/zuk/msm8996` trees
 - **[TheMuppets](https://github.com/TheMuppets)** — Proprietary vendor blobs for `z2_row` / `msm8996-common`
 - **[TrebleDroid](https://github.com/TrebleDroid)** — Legacy Linux 4.4 no-BPF / `ClatCoordinator` compatibility approach
+- **Google Antigravity** — AI engineering assistance with Android 16 forward-porting, debugging, SELinux validation, and power optimization
