@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+    Local manifest for Lenovo ZUK Z2 Pro (z2_row, Qualcomm Snapdragon 820 / msm8996)
+    Target ROM: crDroid 12 (branch 16.0, Android 16 / android-16.0.0_r4 / LineageOS 23.2 base)
+
+    Notes:
+    - All five ZUK base trees below use exact branch "lineage-20" and are forward-ported
+      in-place after `repo sync` via patches/apply_android16_patches.sh.
+    - The msm8996 CAF HALs (audio, display, media) override crDroid 16.0's default
+      lineage-23.2-caf-msm8996 entries to the validated lineage-22.2-caf-msm8996 branch.
+    - device/qcom/sepolicy-legacy-um, packages/resources/devicesettings, and legacy
+      clang-r416183b / gcc 4.9 toolchains remain tracked by crDroid 16.0 snippets/lineage.xml.
+  -->
+
+  <!-- Device tree: Lenovo ZUK Z2 Pro (z2_row) -->
+  <project name="LineageOS/android_device_zuk_z2_row"
+           path="device/zuk/z2_row"
+           remote="github"
+           revision="lineage-20" />
+
+  <!-- Common device tree: ZUK MSM8996 platform (shared with z2_plus) -->
+  <project name="LineageOS/android_device_zuk_msm8996-common"
+           path="device/zuk/msm8996-common"
+           remote="github"
+           revision="lineage-20" />
+
+  <!-- Kernel source: Linux 4.4 for ZUK MSM8996 (z2_row_defconfig) -->
+  <project name="LineageOS/android_kernel_zuk_msm8996"
+           path="kernel/zuk/msm8996"
+           remote="github"
+           revision="lineage-20" />
+
+  <!-- Proprietary vendor blobs: z2_row device-specific -->
+  <project name="TheMuppets/proprietary_vendor_zuk_z2_row"
+           path="vendor/zuk/z2_row"
+           remote="github"
+           revision="lineage-20" />
+
+  <!-- Proprietary vendor blobs: ZUK msm8996-common -->
+  <project name="TheMuppets/proprietary_vendor_zuk_msm8996-common"
+           path="vendor/zuk/msm8996-common"
+           remote="github"
+           revision="lineage-20" />
+
+  <!-- Override msm8996 CAF HALs to validated lineage-22.2-caf-msm8996 branch -->
+  <remove-project name="LineageOS/android_hardware_qcom_audio"
+                  path="hardware/qcom-caf/msm8996/audio"
+                  optional="true" />
+  <remove-project name="LineageOS/android_hardware_qcom_display"
+                  path="hardware/qcom-caf/msm8996/display"
+                  optional="true" />
+  <remove-project name="LineageOS/android_hardware_qcom_media"
+                  path="hardware/qcom-caf/msm8996/media"
+                  optional="true" />
+
+  <project name="LineageOS/android_hardware_qcom_audio"
+           path="hardware/qcom-caf/msm8996/audio"
+           remote="github"
+           revision="lineage-22.2-caf-msm8996" />
+
+  <project name="LineageOS/android_hardware_qcom_display"
+           path="hardware/qcom-caf/msm8996/display"
+           remote="github"
+           revision="lineage-22.2-caf-msm8996" />
+
+  <project name="LineageOS/android_hardware_qcom_media"
+           path="hardware/qcom-caf/msm8996/media"
+           remote="github"
+           revision="lineage-22.2-caf-msm8996" />
+
+  <!-- December 2026 Android Security Bulletin (2026-12-01) LineageOS 23.2 forks -->
+  <remove-project name="platform/packages/modules/CrashRecovery" optional="true" />
+  <remove-project name="LineageOS/android_packages_modules_CrashRecovery" optional="true" />
+  <remove-project name="platform/system/apex" optional="true" />
+  <remove-project name="LineageOS/android_system_apex" optional="true" />
+  <remove-project name="platform/system/gsid" optional="true" />
+  <remove-project name="LineageOS/android_system_gsid" optional="true" />
+
+  <project name="LineageOS/android_packages_modules_CrashRecovery"
+           path="packages/modules/CrashRecovery"
+           remote="github"
+           revision="lineage-23.2" />
+
+  <project name="LineageOS/android_system_apex"
+           path="system/apex"
+           remote="github"
+           revision="lineage-23.2" />
+
+  <project name="LineageOS/android_system_gsid"
+           path="system/gsid"
+           remote="github"
+           revision="lineage-23.2" />
+</manifest>

@@ -1,0 +1,32 @@
+# Private Android signing keys — NEVER commit or push to GitHub!
+keys/
+vendor/lineage-priv/
+*.pk8
+*.pem
+*.x509.pem
+*.key
+*.jks
+*.keystore
+
+# Keep only .repo/local_manifests/roomservice.xml tracked inside .repo/
+.repo/*
+!.repo/local_manifests/
+.repo/local_manifests/*
+!.repo/local_manifests/roomservice.xml
+
+# Build outputs, local ROM staging folders, caches, and logs
+out/
+ccache/
+rom/
+old-rom/
+*.zip
+*.img
+*.log
+*.sha256sum
+z2_row.json
+
+# Jupyter / Python / OS noise
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
